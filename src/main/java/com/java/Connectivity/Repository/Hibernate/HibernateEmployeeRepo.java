@@ -31,7 +31,7 @@ example-> :name , :department
 in the Query we are giving Employee class and not the table employee
 
 Hibernate is an ORM Tool but there were other tools as well and all of them had different implementations.
-So , It needed , it was difficult to switch among them.
+So , If needed , it was difficult to switch among them.
 so to solve this problem -> JPA is used.
 JPA defines a standard set of Methods that are to be implemented by these ORM tools.
 

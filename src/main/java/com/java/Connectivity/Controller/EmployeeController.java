@@ -28,21 +28,26 @@ public class EmployeeController {
     @GetMapping("/jdbc")
     public Employee getResultViaJDBC(@RequestParam String name,@RequestParam String department){
         return jdbcService.findByNameAndDepartment(name,department);
+        //JDBC Template : deals with the Table attributes and we have to explicitly map them to a java code
     }
 
     @GetMapping("/hibernate")
     public Employee getResultViaHibernate(@RequestParam String name,@RequestParam String department){
         return hibernateService.getHibernateQueryResult(name,department);
+        // Drawback : sessions
+        //SessionFactory : hibernate deals with the java code and not the table columns
     }
 
     @GetMapping("/jpa")
     public Employee getResultViaJpa(@RequestParam String name,@RequestParam String department){
         return jpaService.getJPAResult(name,department);
+        //EntityManager : it is a standard that needs to be implemented by all the ORM tools like Hibernate
     }
 
     @GetMapping("/springDataJpa")
     public Employee getResultViaSpringDataJpa(@RequestParam String name,@RequestParam String department){
         return dataJPARepository.findByNameAndDepartment(name,department);
+        //Further abstraction over the JPA : extends JPARepository - uses derived Queries
     }
 
 }
